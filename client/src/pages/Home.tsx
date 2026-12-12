@@ -3,6 +3,7 @@
  */
 import { useMemo, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ChevronDown, Menu, ScanEye, X } from "lucide-react";
+import ActionArchive from "@/components/ActionArchive";
 import GlyphAnatomyLoupe from "@/components/GlyphAnatomyLoupe";
 import SourcePanel from "@/components/SourcePanel";
 import ToneMismatchLab from "@/components/ToneMismatchLab";
@@ -177,6 +178,7 @@ export default function Home() {
         </section>
 
         <section className="categories-section" id="categories" aria-labelledby="categories-title">
+          <span className="bleed-backdrop" aria-hidden="true">01</span>
           <div className="section-topline"><span className="section-code">01 / TYPE FAMILIES</span><span className="topline-rule" /><span className="section-state">四种声音</span></div>
           <div className="category-intro">
             <div>
@@ -220,12 +222,19 @@ export default function Home() {
           </article>
         </section>
 
-        <section className="anatomy-section" id="anatomy" aria-labelledby="anatomy-title">
-          <div className="section-topline"><span className="section-code">02 / GLYPH ANATOMY LOUPE</span><span className="topline-rule" /><span className="section-state">字形解剖放大镜</span></div>
+        <section className="anatomy-section is-dark-spread" id="anatomy" aria-labelledby="anatomy-title">
+          <span className="bleed-backdrop on-dark-bleed" aria-hidden="true">永</span>
+          <div className="section-topline on-dark"><span className="section-code">02 / GLYPH ANATOMY LOUPE</span><span className="topline-rule" /><span className="section-state">字形解剖放大镜</span></div>
           <div className="anatomy-heading">
             <div>
               <p className="eyebrow">交互解剖台</p>
               <h2 id="anatomy-title">拿放大镜贴近看，<br />拆开一笔一画。</h2>
+              <div className="marginalia-note on-dark-note">
+                <svg width="42" height="22" viewBox="0 0 42 22" fill="none" aria-hidden="true">
+                  <path d="M2 18C12 4 25 4 38 11M38 11L32 6M38 11L33 16" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>编辑手记：拖动镜头停在横画尽头，能看见木版刻刀留下的 31° 刹车印</span>
+              </div>
             </div>
             <p>在 永、g、a、国 四个经典标本上移动镜头，逐层打开中宫红框、衬脚切线、视觉重心与粗细对比。</p>
           </div>
@@ -233,11 +242,18 @@ export default function Home() {
         </section>
 
         <section className="mismatch-section" id="mismatch" aria-labelledby="mismatch-title">
+          <span className="bleed-backdrop" aria-hidden="true">腔</span>
           <div className="section-topline"><span className="section-code">03 / TONE MISMATCH COMEDY LAB</span><span className="topline-rule" /><span className="section-state">违和感喜剧实验室</span></div>
           <div className="anatomy-heading">
             <div>
               <p className="eyebrow">腔调翻车现场</p>
               <h2 id="mismatch-title">选错字体，<br />正经话秒变喜剧。</h2>
+              <div className="marginalia-note">
+                <svg width="42" height="22" viewBox="0 0 42 22" fill="none" aria-hidden="true">
+                  <path d="M2 16C14 5 26 6 38 14M38 14L32 10M38 14L33 19" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>试一试：离婚协议书 × 站酷快乐体，荒诞指数直接飙到 98%</span>
+              </div>
             </div>
             <p>把离婚协议、米其林菜单或 ICU 须知塞进错位字体，看荒诞指数飙升，一键切入截图分享卡。</p>
           </div>
@@ -280,7 +296,17 @@ export default function Home() {
         </section>
 
         <section className="tips-section" id="tips" aria-labelledby="tips-title">
-          <div className="tips-image"><img src={ASSETS.specimen} alt="纸张上的字形标本和校样记号" /><span>FIELD NOTE / 04</span></div>
+          <div className="tips-polaroid-col">
+            <figure className="zine-polaroid">
+              <div className="zine-polaroid-frame">
+                <img src={ASSETS.specimen} alt="纸张上的字形标本和校样记号" />
+              </div>
+              <figcaption>
+                <span>FIELD NOTE / 04</span>
+                <em>退后两步看字形灰度，比凑近数像素更准</em>
+              </figcaption>
+            </figure>
+          </div>
           <div className="tips-copy">
             <p className="section-code">05 / READ THE SHAPE</p>
             <h2 id="tips-title">下次挑字体，<br />先问这三件事。</h2>
@@ -292,6 +318,8 @@ export default function Home() {
             <a href="#mismatch" onClick={(event) => { event.preventDefault(); scrollToId("mismatch"); }}>回违和实验室验证一下 <ArrowUpRight size={16} /></a>
           </div>
         </section>
+
+        <ActionArchive />
 
         <SourcePanel chapter="Issue 01 · 字体志" updated="2026-08-20" sources={[
           { label: "Google Fonts Knowledge：字体知识与 CJK 分类", href: "https://fonts.google.com/knowledge" },

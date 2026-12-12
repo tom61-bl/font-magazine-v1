@@ -20,6 +20,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 function App() {
   return (
     <ErrorBoundary>
+      <svg className="zine-grain" aria-hidden="true" focusable="false">
+        <filter id="zine-paper-noise">
+          <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#zine-paper-noise)" />
+      </svg>
       <SeriesBar />
       <Router base={base}>
         <Suspense fallback={<div className="route-loading" role="status">正在翻开标本页…</div>}>
