@@ -152,7 +152,7 @@ export default function LatinTypography() {
             <div className="latin-index"><span>LATIN TYPE / 2026</span><span>A—Z / 01—05</span></div>
             <div className="proof-kicker"><span /> 英文字母的形状，也在决定语气</div>
             <h1 id="latin-hero-title"><span>The Shape</span><i>of Letters.</i></h1>
-            <p>从一个字母的衬脚、字腔、粗细与斜度开始，认识五类常见英文字体。不是为了背名字，而是为了看清它们为什么给人不同的感觉。</p>
+            <p>从字母的衬脚、字腔、粗细与斜度入手，辨认五类英文字体。先看骨架，再听腔调。</p>
             <div className="hero-actions"><button className="ink-button" onClick={() => navigate("latin-families")}>从五类字体开始 <ArrowDownRight size={17} /></button><button className="quiet-button" onClick={() => navigate("latin-compare")}>Type a sentence <ArrowUpRight size={16} /></button></div>
             <div className="latin-hero-note"><span>LETTERFORM /</span><b>SEE THE SKELETON, THEN HEAR THE VOICE.</b></div>
           </div>
@@ -162,12 +162,12 @@ export default function LatinTypography() {
         <section className="latin-intro">
           <p className="section-code">A / LOOK AT THE FORM</p>
           <h2>Letters carry more than words.<br /><i>They carry a posture.</i></h2>
-          <div><p>Serif、Sans Serif、Slab Serif、Script 与 Display 是认识拉丁字形的实用起点，而不是唯一答案。先观察可见的形态，再用类别帮助自己把感受说清楚。</p><span className="proof-stamp">NOTICE<br />THE FORM</span></div>
+          <div><p>Serif、Sans Serif、Slab Serif、Script 与 Display 是拆解拉丁字形的五把标尺。先盯形态，再用类别把直觉说清。</p><span className="proof-stamp">NOTICE<br />THE FORM</span></div>
         </section>
 
         <section className="latin-families" id="latin-families" aria-labelledby="latin-families-title">
           <div className="section-topline"><span className="section-code">01 / TYPE FAMILIES</span><span className="topline-rule" /><span className="section-state">五种字母性格</span></div>
-          <div className="latin-family-heading"><div><p className="eyebrow">字体分类</p><h2 id="latin-families-title">看轮廓，也看<br />它留下的细节。</h2></div><p>点击任意类别。从巨大的字母骨架开始，再看它的形态线索与适用场景。你会发现分类不是标签，而是一种观察方式。</p></div>
+          <div className="latin-family-heading"><div><p className="eyebrow">字体分类</p><h2 id="latin-families-title">看轮廓，也看<br />它留下的细节。</h2></div><p>点选任意类别。先看大字骨架，再核对线索与场景，让分类成为眼睛的尺子。</p></div>
           <div className="latin-selector" role="tablist" aria-label="英文字体类别">
             {CATEGORIES.map((category) => <button key={category.id} className={active.id === category.id ? "latin-tab active" : "latin-tab"} onClick={() => setActiveCategoryId(category.id)} role="tab" aria-selected={active.id === category.id}><span>{category.no}</span><b className={category.fontClass}>{category.name}</b><em>{category.chinese}</em></button>)}
           </div>

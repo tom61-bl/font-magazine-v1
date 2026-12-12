@@ -1,9 +1,11 @@
 /**
- * 活字标本册设计契约：这是一本可互动的字体美学科普读物；分类阅读与同文对比是主体验。
+ * 活字标本册设计契约：以可操作的标本册呈现字体美学；字形解剖放大镜与违和感实验室为核心互动。
  */
 import { useMemo, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ChevronDown, Menu, ScanEye, X } from "lucide-react";
+import GlyphAnatomyLoupe from "@/components/GlyphAnatomyLoupe";
 import SourcePanel from "@/components/SourcePanel";
+import ToneMismatchLab from "@/components/ToneMismatchLab";
 import { publicAsset, sitePath } from "@/lib/sitePath";
 
 const ASSETS = {
@@ -37,13 +39,13 @@ const CATEGORIES: Category[] = [
     name: "衬线体",
     english: "SERIF",
     mini: "宋体 · Garamond · Bodoni",
-    title: "笔画有了停顿，阅读就有了节奏。",
+    title: "笔画有了刹车印，阅读就有了节拍。",
     descriptor: "典雅、稳定、有书卷气",
-    definition: "衬线体的笔画末端通常有小小的装饰性收笔。中文里的宋体是常见例子：横细竖粗、收笔带顿，让连续文字有更明确的行进感。",
-    features: ["横竖常有粗细对比", "末端可见衬脚或顿笔", "适合承载较长的阅读节奏"],
-    applications: ["书籍与长篇正文", "文化展览与编辑设计", "需要传统感的品牌表达"],
+    definition: "宋体的三角衬脚源于木版雕版时的收刀刹车印：横细竖粗、末笔带顿，拉着视线稳稳滑过整行正文。",
+    features: ["横竖有明确粗细差", "笔画末端留有三角顿笔或衬脚", "长篇排版时行气连贯、眼睛不易跳行"],
+    applications: ["书籍与深度长文", "博物馆展签与编辑出版", "强调历史沉淀的品牌识别"],
     example: "纸上风景",
-    cue: "看笔画末端：它是否留下了一个能让视线停靠的收笔？",
+    cue: "盯住横画尽头：那枚小小三角顿笔，正帮视线稳稳停靠。",
     fontClass: "font-serif",
   },
   {
@@ -52,13 +54,13 @@ const CATEGORIES: Category[] = [
     name: "非衬线体",
     english: "SANS SERIF",
     mini: "黑体 · Helvetica · Noto Sans",
-    title: "去掉装饰，信息就更直接。",
-    descriptor: "清晰、现代、干净利落",
-    definition: "非衬线体不保留笔画末端的衬脚。中文黑体和许多现代无衬线字体依靠清晰轮廓、均衡的笔画与紧凑结构，在屏幕和标识中显得果断直接。",
-    features: ["笔画边缘干净", "结构往往更简洁均衡", "小尺寸或快速阅读时轮廓清晰"],
-    applications: ["网页、App 与信息界面", "导视与公共信息", "现代品牌与简洁标题"],
+    title: "剃掉衬脚，信息直奔眉心。",
+    descriptor: "冷静、利落、高效率",
+    definition: "黑体与现代无衬线剃掉笔画末端装饰，靠等粗骨架与干净切口在发光屏幕和高速导视牌上抢出清晰度。",
+    features: ["起笔收笔切口干净", "笔画粗细均匀、骨架克制", "小字号与远距离扫视依然锐利"],
+    applications: ["App 界面与网页正文", "地铁导视与公共警示", "科技与现代工业品牌"],
     example: "现在出发",
-    cue: "看外轮廓：它是否用最少的装饰，把文字直接送到你眼前？",
+    cue: "看外轮廓：剃掉一切多余转折后，句子像口令一样直给。",
     fontClass: "font-sans",
   },
   {
@@ -67,15 +69,15 @@ const CATEGORIES: Category[] = [
     name: "手写体",
     english: "HANDWRITING",
     mini: "楷体 · 行书 · Script",
-    title: "当笔触出现，文字就带上了人的温度。",
-    descriptor: "亲近、灵动、带有手作感",
-    definition: "手写体借鉴真实书写的笔势、速度与连贯性。它能让短句显得更亲密，也会因细节丰富而更需要控制使用长度与尺寸。",
-    features: ["笔画保留书写方向与力度", "字形不必完全规则", "短句更容易呈现个性"],
-    applications: ["邀请函与贺卡", "文化活动与包装点题", "署名、引句与短标题"],
+    title: "笔锋一落，纸面就有了体温。",
+    descriptor: "亲近、灵动、带手作感",
+    definition: "手写体保留提按速度与连笔惯性，短句瞬间多出亲近感；塞进长段落则会让版面失控。",
+    features: ["保留真实运笔方向与轻重", "字框不必严丝合缝", "字数越少，情绪浓度越高"],
+    applications: ["请柬、贺卡与手账点题", "茶酒包装与文化展牌", "署名、引语与短标题"],
     example: "慢慢写下",
-    cue: "看笔势：它像不像一支笔正在完成一次真实的书写？",
+    cue: "看提按与连笔：你能从笔画里听出落笔快慢吗？",
     fontClass: "font-hand",
-    standIn: "样张是马善政毛笔楷书，用来看手写这一类，不是楷体字库本身。",
+    standIn: "样张以马善政毛笔楷书示范手写大类。",
   },
   {
     id: "display",
@@ -83,29 +85,19 @@ const CATEGORIES: Category[] = [
     name: "展示体",
     english: "DISPLAY",
     mini: "综艺体 · 海报体 · Decorative",
-    title: "为了第一眼被看见，它愿意更有个性。",
-    descriptor: "醒目、夸张、为标题而生",
-    definition: "展示体把识别度和情绪放在首位：字形可能更粗、更窄、更方，或拥有强烈的装饰特征。它适合短而重要的文字，不适合承担长段信息。",
-    features: ["轮廓和比例更具戏剧性", "远看也能先抓住注意力", "需要用短文本保留可读性"],
-    applications: ["海报与活动主标题", "唱片、封面与社交视觉", "需要鲜明性格的创意品牌"],
+    title: "为第一眼抢戏而生。",
+    descriptor: "醒目、夸张、性格外露",
+    definition: "展示体把辨识度和情绪推到最前：极粗、极窄或带强装饰。只配站主标题位，绝不扛正文。",
+    features: ["比例与轮廓极具戏剧张力", "隔着马路也能先声夺人", "字号越大越出彩，缩成小字即糊成团"],
+    applications: ["演出海报与封面大字", "唱片封套与社交视觉", "高辨识度消费品牌"],
     example: "现在开场",
-    cue: "看远处：缩小后，它是否仍然保留了独特的轮廓和气势？",
+    cue: "退后两步眯眼看：字形轮廓本身就是半张海报。",
     fontClass: "font-display",
-    standIn: "样张是站酷快乐体，用来看展示体这一类，不是综艺体字库本身。",
+    standIn: "样张以站酷快乐体示范展示大类。",
   },
 ];
 
-const DEFAULT_SAMPLE = "字体不只是文字的外衣，它也在决定一句话如何被感受。";
-
-function WeightSample() {
-  const [weight, setWeight] = useState(400);
-  return (
-    <div className="weight-sample">
-      <b style={{ fontWeight: weight }}>字有重量</b>
-      <label>字重 {weight}<input type="range" min="400" max="900" step="100" value={weight} onChange={(event) => setWeight(Number(event.target.value))} /></label>
-    </div>
-  );
-}
+const DEFAULT_SAMPLE = "同一句话，换副字形，就换副腔调。";
 
 function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -130,24 +122,23 @@ export default function Home() {
 
   return (
     <div className="type-atlas">
-      <header className="site-header" aria-label="字体的魅力主导航">
+      <header className="site-header" aria-label="字体志主导航">
         <button className="brand-lockup" onClick={() => navigate("top")} aria-label="回到首页">
           <img src={ASSETS.mark} alt="" className="brand-mark" />
-          <span className="brand-word"><b>字体志</b><em>字体的魅力</em></span>
+          <span className="brand-word"><b>字体志</b><em>ISSUE 01 / TYPE</em></span>
         </button>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="页面章节">
-          <button onClick={() => navigate("categories")}>认识字体</button>
-          <button onClick={() => navigate("anatomy")}>字形解剖</button>
+          <button onClick={() => navigate("categories")}>四类字形</button>
+          <button onClick={() => navigate("anatomy")}>解剖放大镜</button>
+          <button onClick={() => navigate("mismatch")}>违和实验室</button>
           <button onClick={() => navigate("compare")}>同文对比</button>
-          <button onClick={() => navigate("tips")}>读字提示</button>
           <a className="topic-link" href={sitePath("/latin")}>英文字体</a>
-          <a className="nav-plain-link" href={sitePath("/quiz")}>字体测验</a>
-          <a className="nav-plain-link" href={sitePath("/pairing")}>配对与品牌</a>
-          <a className="nav-plain-link" href={sitePath("/learn")}>学习路径</a>
-          <a className="nav-plain-link" href={sitePath("/contribute")}>参与项目</a>
+          <a className="nav-plain-link" href={sitePath("/quiz")}>测验</a>
+          <a className="nav-plain-link" href={sitePath("/pairing")}>配对</a>
+          <a className="nav-plain-link" href={sitePath("/learn")}>路径</a>
         </nav>
         <div className="header-tools">
-          <span className="edition-chip"><span className="edition-dot" /> 美学科普 / 01</span>
+          <span className="edition-chip"><span className="edition-dot" /> ISSUE 01</span>
           <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label="展开菜单">
             {menuOpen ? <X size={19} /> : <Menu size={20} />}
           </button>
@@ -156,43 +147,43 @@ export default function Home() {
 
       <main id="top">
         <section className="hero-section" aria-labelledby="hero-title">
-          <img className="hero-art" src={ASSETS.hero} alt="抽象的活字标本册与纸张纹理" />
+          <img className="hero-art" src={ASSETS.hero} alt="活字标本册与纸张纹理主视觉" />
           <div className="hero-wash" />
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-content">
-            <div className="hero-index"><span>TYPE STUDY / 2026</span><span>01—04</span></div>
-            <div className="proof-kicker"><span /> 给好奇的人，一本字体美学入门</div>
-            <h1 id="hero-title"><span>字体的</span><i>魅力。</i></h1>
-            <p className="hero-summary">同一句话，换一种字形，就换一种语气。我们从衬线、非衬线、手写与展示体开始，看见字体如何影响阅读与感受。</p>
+            <div className="hero-index"><span>VISUAL ATLAS / 01</span><span>TYPE SPECIMEN</span></div>
+            <div className="proof-kicker"><span /> 一本拿放大镜读的字体标本册</div>
+            <h1 id="hero-title"><span>字体的</span><i>腔调。</i></h1>
+            <p className="hero-summary">同一句话，换副字形，就换副腔调。从木版宋体的收刀刹车印，到错位字体的喜剧翻车，亲手拆开字形秘密。</p>
             <div className="hero-actions">
-              <button className="ink-button" onClick={() => scrollToId("categories")}>从四类字体开始 <ArrowDownRight size={17} /></button>
-              <button className="quiet-button" onClick={() => scrollToId("compare")}>输入一句话试试 <ArrowUpRight size={16} /></button>
+              <button className="ink-button" onClick={() => scrollToId("anatomy")}>打开字形放大镜 <ArrowDownRight size={17} /></button>
+              <button className="quiet-button" onClick={() => scrollToId("mismatch")}>玩违和感实验室 <ArrowUpRight size={16} /></button>
             </div>
-            <div className="hero-footnote"><span>不必先记住名字，</span><b>先学会看见它们的性格。</b></div>
+            <div className="hero-footnote"><span>先别背字库名，</span><b>先学会听懂字形的语气。</b></div>
           </div>
           <aside className="hero-rail" aria-label="阅读路径">
             <div><strong>04</strong><span>衬线<br />非衬线<br />手写<br />展示</span></div>
-            <p>从一笔一画，看见文字的表情。</p>
+            <p>一笔一画，皆是腔调。</p>
           </aside>
         </section>
 
         <section className="intro-section" aria-labelledby="intro-title">
-          <p className="section-code">A / A SMALL WAY TO LOOK</p>
-          <h2 id="intro-title">字体不是文字的外衣。<br /><i>它是文字说话的语气。</i></h2>
+          <p className="section-code">A / VOICE IN THE STROKE</p>
+          <h2 id="intro-title">字形是文字说话的喉咙。<br /><i>笔画一变，语气全变。</i></h2>
           <div className="intro-notes">
-            <p>不用急着判断“哪一种更好”。先注意它的笔画有没有收笔、结构是否克制、轮廓是否夸张。当这些特征变化时，文字给人的感觉也会变化。</p>
+            <p>别急着给字体贴好坏标签。先盯住三处：横画尽头有没有顿笔，字腔中宫收得紧不紧，粗细落差大不大。看懂这三处，街上每块招牌都在对你开口。</p>
             <span className="proof-stamp">LOOK<br />CLOSER</span>
           </div>
         </section>
 
         <section className="categories-section" id="categories" aria-labelledby="categories-title">
-          <div className="section-topline"><span className="section-code">01 / TYPE FAMILIES</span><span className="topline-rule" /><span className="section-state">认识四种声音</span></div>
+          <div className="section-topline"><span className="section-code">01 / TYPE FAMILIES</span><span className="topline-rule" /><span className="section-state">四种声音</span></div>
           <div className="category-intro">
             <div>
               <p className="eyebrow">字体分类</p>
-              <h2 id="categories-title">先认识它们，<br />再感受它们。</h2>
+              <h2 id="categories-title">先看大字样张，<br />再认它的脾气。</h2>
             </div>
-            <p>点击任意一类字体。不要只读定义：试着先看大字样张，再回到特征和应用场景，观察你的直觉和说明是否相遇。</p>
+            <p>切换下方四类标本，先盯住大字轮廓，再核对形态线索与真实场景。</p>
           </div>
 
           <div className="family-selector" role="tablist" aria-label="字体类别">
@@ -222,7 +213,7 @@ export default function Home() {
               {activeCategory.standIn && <p className="stand-in-note">{activeCategory.standIn}</p>}
               <div className="detail-columns">
                 <div><span>形态线索</span><ul>{activeCategory.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
-                <div><span>常见场景</span><ul>{activeCategory.applications.map((application) => <li key={application}>{application}</li>)}</ul></div>
+                <div><span>适用场景</span><ul>{activeCategory.applications.map((application) => <li key={application}>{application}</li>)}</ul></div>
               </div>
             </div>
             <aside className="detail-example"><span>短句样张</span><b className={activeCategory.fontClass}>{activeCategory.example}</b><p><ScanEye size={15} /> {activeCategory.cue}</p></aside>
@@ -230,41 +221,37 @@ export default function Home() {
         </section>
 
         <section className="anatomy-section" id="anatomy" aria-labelledby="anatomy-title">
-          <div className="section-topline"><span className="section-code">02 / LOOK AT THE STROKE</span><span className="topline-rule" /><span className="section-state">字形解剖</span></div>
+          <div className="section-topline"><span className="section-code">02 / GLYPH ANATOMY LOUPE</span><span className="topline-rule" /><span className="section-state">字形解剖放大镜</span></div>
           <div className="anatomy-heading">
             <div>
-              <p className="eyebrow">先看见，再命名</p>
-              <h2 id="anatomy-title">三个地方，<br />足够分辨一张字。</h2>
+              <p className="eyebrow">交互解剖台</p>
+              <h2 id="anatomy-title">拿放大镜贴近看，<br />拆开一笔一画。</h2>
             </div>
-            <p>不必先背术语。看收笔有没有停一下，看笔画围出的空白紧不紧，再看同一句话换粗细之后重心有没有变。</p>
+            <p>在 永、g、a、国 四个经典标本上移动镜头，逐层打开中宫红框、衬脚切线、视觉重心与粗细对比。</p>
           </div>
-          <div className="anatomy-grid">
-            <article>
-              <span>01 收笔</span>
-              <p className="anatomy-pair"><b className="font-serif">永</b><b className="font-sans">永</b></p>
-              <p>左边的横画收住，右边的笔画走到尽头就停。收笔会让一行字有停顿。</p>
-            </article>
-            <article>
-              <span>02 中宫</span>
-              <p className="anatomy-pair"><b className="font-serif">国</b><b className="font-sans">国</b></p>
-              <p>外框差不多，里面的空白不一样。中宫松的字显得开，中宫紧的字显得密。</p>
-            </article>
-            <article>
-              <span>03 字重</span>
-              <WeightSample />
-              <p>字重变了，这句话占的视觉重量也变了。粗不是更大声的同义词，它会把页面的重心拉低。</p>
-            </article>
+          <GlyphAnatomyLoupe />
+        </section>
+
+        <section className="mismatch-section" id="mismatch" aria-labelledby="mismatch-title">
+          <div className="section-topline"><span className="section-code">03 / TONE MISMATCH COMEDY LAB</span><span className="topline-rule" /><span className="section-state">违和感喜剧实验室</span></div>
+          <div className="anatomy-heading">
+            <div>
+              <p className="eyebrow">腔调翻车现场</p>
+              <h2 id="mismatch-title">选错字体，<br />正经话秒变喜剧。</h2>
+            </div>
+            <p>把离婚协议、米其林菜单或 ICU 须知塞进错位字体，看荒诞指数飙升，一键切入截图分享卡。</p>
           </div>
+          <ToneMismatchLab />
         </section>
 
         <section className="comparison-section" id="compare" aria-labelledby="compare-title">
           <img className="comparison-art" src={ASSETS.comparison} alt="叠放的字体校样卡和测量线" />
           <div className="comparison-veil" />
           <div className="comparison-content">
-            <div className="section-topline on-dark"><span className="section-code">03 / SAME WORDS, DIFFERENT VOICES</span><span className="topline-rule" /><span className="section-state">同文对比</span></div>
+            <div className="section-topline on-dark"><span className="section-code">04 / SAME WORDS, DIFFERENT VOICES</span><span className="topline-rule" /><span className="section-state">同文对比</span></div>
             <div className="compare-heading">
-              <div><p className="eyebrow">效果对比</p><h2 id="compare-title">写一句你的话，<br /><i>看它如何变声。</i></h2></div>
-              <p>把同一段内容同时放进四类字体中。这里没有标准答案；你看到的差异，就是字体美学开始变得具体的时刻。</p>
+              <div><p className="eyebrow">实时试字</p><h2 id="compare-title">写一句你的话，<br /><i>听它如何变声。</i></h2></div>
+              <p>把同一句话同时丢进四类字体里，拉大字号，直面腔调落差。</p>
             </div>
 
             <div className="compare-controls">
@@ -293,20 +280,20 @@ export default function Home() {
         </section>
 
         <section className="tips-section" id="tips" aria-labelledby="tips-title">
-          <div className="tips-image"><img src={ASSETS.specimen} alt="纸张上的抽象字形标本和校样记号" /><span>FIELD NOTE / 03</span></div>
+          <div className="tips-image"><img src={ASSETS.specimen} alt="纸张上的字形标本和校样记号" /><span>FIELD NOTE / 04</span></div>
           <div className="tips-copy">
-            <p className="section-code">04 / READ THE SHAPE</p>
-            <h2 id="tips-title">下一次看字体，<br />不妨先问这三件事。</h2>
+            <p className="section-code">05 / READ THE SHAPE</p>
+            <h2 id="tips-title">下次挑字体，<br />先问这三件事。</h2>
             <div className="question-list">
-              <article><span>01</span><div><h3>它的笔画在说什么？</h3><p>粗细对比、收笔与转折，会让文字显得庄重、克制，或轻盈灵动。</p></div></article>
-              <article><span>02</span><div><h3>它更适合远看，还是近读？</h3><p>标题需要轮廓和气势，长文需要稳定的阅读节奏。让字体做它擅长的事。</p></div></article>
-              <article><span>03</span><div><h3>它和内容的气质一致吗？</h3><p>一场庄重展览、一条即时消息、一张生日卡，需要的声音并不相同。</p></div></article>
+              <article><span>01</span><div><h3>笔画在压低声音，还是在喊话？</h3><p>顿笔与粗细落差带来书卷与庄重，等粗切口带来速度与中性。</p></div></article>
+              <article><span>02</span><div><h3>它要站在十米外，还是贴在指尖读？</h3><p>海报标题靠戏剧轮廓抓眼，长篇正文靠均匀灰度和呼吸感留人。</p></div></article>
+              <article><span>03</span><div><h3>字形脾气和内容场合打架吗？</h3><p>一旦字形和台词拧着来，严肃通知立刻滑向荒诞喜剧。</p></div></article>
             </div>
-            <a href="#compare" onClick={(event) => { event.preventDefault(); scrollToId("compare"); }}>带着问题，再试一句话 <ArrowUpRight size={16} /></a>
+            <a href="#mismatch" onClick={(event) => { event.preventDefault(); scrollToId("mismatch"); }}>回违和实验室验证一下 <ArrowUpRight size={16} /></a>
           </div>
         </section>
 
-        <SourcePanel chapter="中文专题 · 字体的魅力" updated="2026-08-20" sources={[
+        <SourcePanel chapter="Issue 01 · 字体志" updated="2026-08-20" sources={[
           { label: "Google Fonts Knowledge：字体知识与 CJK 分类", href: "https://fonts.google.com/knowledge" },
           { label: "Adobe：字体类别与典型使用", href: "https://www.adobe.com/uk/creativecloud/design/discover/font-types.html" },
           { label: "Monotype：常见拉丁字形风格", href: "https://www.monotype.com/resources/guide-type-styles" },
@@ -314,15 +301,16 @@ export default function Home() {
       </main>
 
       <footer className="site-footer">
-        <div className="footer-brand"><img src={ASSETS.mark} alt="" /><span>字体志<br /><i>字体的魅力</i></span></div>
-        <p>字体志是一份面向初学者的互动字体美学科普。这一期叫《字体的魅力》。</p>
+        <div className="footer-brand"><img src={ASSETS.mark} alt="" /><span>字体志<br /><i>VISUAL ATLAS 01</i></span></div>
+        <p>Visual Atlas 开源视觉美学科普系列第 01 刊。代码 MIT 开源，内容 CC BY-SA 4.0 共享。</p>
         <div className="footer-links">
-          <a href="https://tom61-bl.github.io/light-shadow/">光影志</a>
-          <a href="https://tom61-bl.github.io/color-atlas/">色彩志</a>
-          <a href={sitePath("/learn")}>学习路径</a>
+          <a href="https://tom61-bl.github.io/visual-atlas/manifesto/">00 宣言</a>
+          <a href="https://tom61-bl.github.io/color-atlas/">02 色</a>
+          <a href="https://tom61-bl.github.io/light-shadow/">03 光</a>
+          <a href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a>
           <a href={sitePath("/glossary")}>术语表</a>
           <a href={sitePath("/contribute")}>参与项目</a>
-          <a href="#top" onClick={(event) => { event.preventDefault(); scrollToId("top"); }}>回到首页 <ArrowUpRight size={15} /></a>
+          <a href="#top" onClick={(event) => { event.preventDefault(); scrollToId("top"); }}>回顶部 <ArrowUpRight size={15} /></a>
         </div>
       </footer>
     </div>

@@ -130,7 +130,7 @@ const BRANDS: Brand[] = [
     color: "#fff",
     logoText: "V",
     logoCss: { fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: "1.5rem" },
-    desc: "Vogue 选择了 Bodoni——以极端粗细对比著称的字体。纤细的衬脚和厚重的笔画形成强烈戏剧感，完美契合时尚杂志追求优雅与奢华的品牌定位。",
+    desc: "Vogue 选中 Bodoni 的极端粗细对比：发丝般的衬脚托着厚重竖画，翻开封面的瞬间就拉满高定戏剧感。",
   },
   {
     name: "BMW",
@@ -143,7 +143,7 @@ const BRANDS: Brand[] = [
     color: "#fff",
     logoText: "BMW",
     logoCss: { fontFamily: "'Lato', sans-serif", fontWeight: 900 },
-    desc: "宝马使用高度几何化、精确的 Helvetica 风格字体。没有任何衬脚，没有任何多余装饰——完美的机械感与品牌「终极驾驶机器」的定位高度一致。",
+    desc: "宝马沿用高度几何化的无衬线骨架，剃掉所有衬脚与装饰，利落贴合精密机械的冷峻气质。",
   },
   {
     name: "Penguin Books",
@@ -156,7 +156,7 @@ const BRANDS: Brand[] = [
     color: "#1a1a1a",
     logoText: "PENGUIN",
     logoCss: { fontFamily: "'Cormorant Garamond', serif", fontWeight: "bold", fontSize: "0.7rem" },
-    desc: "Penguin Books 在 1935 年选择了 Garamond 作为品牌字体。这个决定定义了这个出版帝国数十年的视觉形象——温暖、可信、富有书卷气。",
+    desc: "1935 年 Penguin Books 敲定 Garamond，用温润克制的铅字衬线奠定了整个出版帝国的书卷气质。",
   },
   {
     name: "纽约地铁",
@@ -182,7 +182,7 @@ const BRANDS: Brand[] = [
     color: "#fff",
     logoText: "VOLKSWAGEN",
     logoCss: { fontFamily: "'Lato', sans-serif", fontWeight: 300, fontSize: "0.5rem", letterSpacing: "0.1em" },
-    desc: "大众汽车选择了 Futura——完全由几何形状构建的字体。圆形、三角形、直线，与汽车的机械美学高度呼应。",
+    desc: "大众选用由圆、三角与直线筑成的 Futura，字形轮廓与德系工业的几何美学严丝合缝。",
   },
   {
     name: "Absolut Vodka",
@@ -195,7 +195,7 @@ const BRANDS: Brand[] = [
     color: "#1a1a1a",
     logoText: "ABSOLUT",
     logoCss: { fontFamily: "'Lato', sans-serif", fontWeight: "bold", fontSize: "0.6rem" },
-    desc: "Absolut 的品牌字体与酒瓶形状高度契合——细长、高挑、一切都是垂直的。Futura 的几何感让品牌在数千款酒瓶中脱颖而出。",
+    desc: "Absolut 选了窄高挺拔的 Futura Condensed，字形比例与药瓶轮廓同频，在满架酒瓶里一眼跳出。",
   },
   {
     name: "The New Yorker",
