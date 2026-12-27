@@ -1,8 +1,4 @@
-Dual License: MIT (Code) + CC BY-SA 4.0 (Editorial Content)
-===========================================================
-
-1. Source Code — MIT License
-----------------------------
+MIT License
 
 Copyright (c) 2026 Visual Atlas Contributors
 
@@ -23,19 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-
-2. Editorial Text & Educational Content — CC BY-SA 4.0
-------------------------------------------------------
-
-All original editorial prose, typographic annotations, roasts, glossary
-definitions, and educational diagrams in this repository are licensed under
-the Creative Commons Attribution-ShareAlike 4.0 International License
-(CC BY-SA 4.0).
-
-To view a copy of this license, visit:
-https://creativecommons.org/licenses/by-sa/4.0/
-
-Third-party web fonts, brand names, and referenced trademarks remain the
-property of their respective owners and are used solely for educational
-demonstration and commentary.
