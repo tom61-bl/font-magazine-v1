@@ -1,9 +1,11 @@
+> **Part of the [Visual Atlas](https://github.com/tom61-bl/visual-atlas) 18-Volume Interactive Visual Aesthetics Flagship** ([Open Portal](https://tom61-bl.github.io/visual-atlas/) · [Issue 00 Manifesto](https://tom61-bl.github.io/visual-atlas/manifesto/))
+
 # 字体志 · Visual Atlas Issue 01 / Type Specimen
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-字体志_Issue_01-c9453d?style=for-the-badge)](https://tom61-bl.github.io/font-magazine-v1/)
-[![Series](https://img.shields.io/badge/Visual_Atlas-Issue_01_of_04-171816?style=for-the-badge)](https://tom61-bl.github.io/visual-atlas/manifesto/)
+[![Series](https://img.shields.io/badge/Visual_Atlas-Issue_01_of_18-171816?style=for-the-badge)](https://github.com/tom61-bl/visual-atlas)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-b1975b?style=for-the-badge)](./LICENSE)
-[![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC_BY--SA_4.0-545550?style=for-the-badge)](./LICENSE)
+[![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC_BY--SA_4.0-545550?style=for-the-badge)](./LICENSE-CONTENT)
 
 **同一句话，换副字形，就换副腔调。** 一本拿光学放大镜读的开源互动字体标本册：3 秒看懂宋体木版刹车印，1 秒把离婚协议书塞进站酷快乐体看语气当场翻车。
 
